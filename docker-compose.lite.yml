@@ -1,0 +1,11 @@
+# Low-memory builds require the precompiled Linux backend and frontend.
+# No Go compiler runs in this target. Prefer scripts/build-runtime-image.py
+# for verified, normalized artifacts and a reusable fixed environment base.
+services:
+  master:
+    environment:
+      CRAWLABLITE_TASK_HANDLER_MAXRUNNERS: "1"
+    build:
+      target: runtime-prebuilt-binary
+      args:
+        RUNTIME_ENV_IMAGE: "${CRAWLABLITE_RUNTIME_ENV_IMAGE:-crawlablite-runtime-environment}"

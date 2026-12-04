@@ -1,0 +1,24 @@
+name: crawlablite
+# An additional physical Linux host: bash start-worker.sh (includes host timezone).
+services:
+  worker:
+    init: true
+    image: crawlablite:local
+    environment:
+      CRAWLABLITE_NODE_MASTER: "N"
+      CRAWLABLITE_NODE_NAME: "${CRAWLABLITE_WORKER_NAME:-remote-worker}"
+      CRAWLABLITE_MONGO_DB: "crawlablite"
+      CRAWLABLITE_DOCKER: "N"
+      CRAWLABLITE_GRPC_ADDRESS: "${CRAWLABLITE_MASTER_GRPC:?Set master address, e.g. 10.0.0.10:9666}"
+      CRAWLABLITE_GRPC_AUTHKEY: "${CRAWLABLITE_GRPC_KEY:?Set the same key as master}"
+      CRAWLABLITE_API_ENDPOINT: "${CRAWLABLITE_MASTER_HTTP:?Set master API base URL}"
+    volumes:
+      - {type: bind, source: ./data/metadata, target: /root/.crawlablite, bind: {create_host_path: false}}
+      - {type: bind, source: ./data/workspace, target: /workspace, bind: {create_host_path: false}}
+    mem_limit: "${CRAWLABLITE_WORKER_MEMORY:-768m}"
+    cpus: "${CRAWLABLITE_WORKER_CPUS:-1}"
+    pids_limit: 512
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    restart: unless-stopped

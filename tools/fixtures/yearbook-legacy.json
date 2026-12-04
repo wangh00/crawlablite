@@ -1,0 +1,57 @@
+{
+  "C01-01.xls": {
+    "source_sha256": "89d4d5c2fd5648a0b540841a60e04051a159ca71bca530e5de235f579eae633d",
+    "semantic_sha256": "530cd1f18691a5db35d281899402e190dcdf7b6c508f721b24af43e7f4f00183",
+    "sheets": [
+      {
+        "records": 35,
+        "fields": 12
+      }
+    ],
+    "display_sha256": "a3e4a2412fff3c29dcee29f4565a4041473c003c03e0b48b6577268d5546d5f7"
+  },
+  "C02-01.xls": {
+    "source_sha256": "c0c0baecb489a672cf00ee024320b4164eeb07578a9592da8e2d60bbf702000f",
+    "semantic_sha256": "640b9de638cdad57b80d63f0851582a9f52b5400172daca6b3f32a44256e64d6",
+    "sheets": [
+      {
+        "records": 60,
+        "fields": 10
+      }
+    ],
+    "display_sha256": "55dd861a190388e88a1eb2b8ba74f37089ecad524682f23f5b88e066dac31031"
+  },
+  "E02-01.xls": {
+    "source_sha256": "f0f8e8e0b3e0a4e681d066eef06dab561b80bf2ce75bc5cf3df9119245c07a62",
+    "semantic_sha256": "b73e4d2d02c43acfc47cc6e36875324276e1c34366d31d01b115ae83294635f6",
+    "sheets": [
+      {
+        "records": 60,
+        "fields": 10
+      }
+    ],
+    "display_sha256": "76dd9e2084c3acecd16d9f3719acc82bd2761b7a44fe5aff0678287c617edb56"
+  },
+  "E02-04.xls": {
+    "source_sha256": "343628f16a727c881463033d4bf5429d4b3c44d54fb0773ce499a3dd374023f3",
+    "semantic_sha256": "e766dbb14806740d8bd6781b07a9dc0964d51f57bbe453b00b3610487baf365c",
+    "sheets": [
+      {
+        "records": 36,
+        "fields": 11
+      }
+    ],
+    "display_sha256": "39425ceb14af641d1a01dad8f68d92f31ea2b12df755953bf1e65a99939192bb"
+  },
+  "E02-07.xls": {
+    "source_sha256": "9983f60ffaa6389f4118e11c06f5c3fb9e9cf34fbe287069e9640380d78637ab",
+    "semantic_sha256": "4392d4bc66c435af6b23a75c7e75d376a8ab045386ff809d7c3fea0740272549",
+    "sheets": [
+      {
+        "records": 32,
+        "fields": 9
+      }
+    ],
+    "display_sha256": "7ca10df159d21897f596d83c7efdb5cf3924cd7b6a1d27dc2b51027157ccbf8f"
+  }
+}

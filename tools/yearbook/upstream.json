@@ -1,0 +1,56 @@
+{
+  "source": "独立年鉴解析项目 / yearbook_parser",
+  "imported_on": "2026-11-16",
+  "unchanged_parser_files": {
+    "panels.py": "4b7d298ed085d3b3dda21626236cc3d1c82f92813b3c792edd980a285efd86d3",
+    "__init__.py": "269b21655116a04a43f4a77b7714a24d86c75b856133ca2f1136b1c0ea742971"
+  },
+  "adapted_on": "2026-11-25",
+  "adapted_parser_files": {
+    "text.py": {
+      "upstream_sha256": "57b860f91afc76d9972d923e4ca81cc7795020be95c00d748e511a14b357e1fe",
+      "local_sha256": "8714e9c3ac0351828962ef1dc055e0ed116d73953db493c410db711830786052",
+      "changes": "Numeric text and unit identities; hierarchy separator; identifier captions and shared Excel error tokens"
+    },
+    "headers.py": {
+      "upstream_sha256": "6aa62a195d407b4b6c024298a2a5de3155be348eeaae672b0da0fb1ac0ec084a",
+      "local_sha256": "b7f8143ed6b80ed7527db7c0939c09f86cf40b186ef86ffdd68aae295c65babc",
+      "changes": "Unit/header graph plus evidence-based leading missing-record recovery; ambiguous boundaries rejected"
+    },
+    "parser.py": {
+      "upstream_sha256": "3c7946d608415fdf01fc5391350469ffc364bd49ab7897b62e9a6213f30d8fd1",
+      "local_sha256": "73bca1ca1d1bb361ddd9416aeffc8ebe80179a3218061176f825e7600eb4a202",
+      "changes": "Continuation/panel pipeline, shared source-error preflight, numeric-code dimensions and bounded sampling"
+    },
+    "special_cases.py": {
+      "upstream_sha256": "ec040c68ff4e9f5d40560346318402a749e5abffd7c7777bac1d9e9fd07bcd56",
+      "local_sha256": "92a383d699d1683f6d04f63b95eea188500676296937840ec1592728eaa9480d",
+      "changes": "Keep generated special-case names consistent with the hierarchy separator"
+    },
+    "readers.py": {
+      "upstream_sha256": "01e45bd2b5799a68bbb32121bcd48d11d90a80bb335c646ac20227ad6245eac1",
+      "local_sha256": "c5da1fc229b128c332124e1c78760391bcc098cfd9b3f5646a6a528661b80bd8",
+      "changes": "Skip only verified hidden CNKI markers; preserve original Excel error and cached-formula error types"
+    },
+    "verify.py": {
+      "upstream_sha256": "b1249f18567d3ed0c8c9a267d517679ed8934cf8d460f821d93697a2191bc4ad",
+      "local_sha256": "a1654125a175added813fd6bab764b42f754fc72c880953e38ba1b332f9e5b37",
+      "changes": "Independent raw-source replay of ancestor chains, summary/child metric ownership, logical indentation and exact alias evidence"
+    },
+    "model.py": {
+      "upstream_sha256": "045c8601cad03f6f9f525873d6918c5e43d133f80fd6351a8857f101d6aa1ff4",
+      "local_sha256": "ace1ac30f2d07841c9673bb7b717eb4dfc658e787345a092b762852427079fd8",
+      "changes": "Parse-scoped width snapshot with live dimensions outside parsing; preserve source Excel error types"
+    }
+  },
+  "local_parser_files": {
+    "continuations.py": {
+      "local_sha256": "a30a8b01e578dc37cd5400df067fc427a6d8ce7a9292e7b862559dc7df6de50d",
+      "changes": "2D summary/ancestor handling, identifier dimensions with strict cross-band checks; no numeric-code spelling aliases"
+    },
+    "continuation_units.py": {
+      "local_sha256": "701a0327ccc5782d2c154aeaacadf67b8ecc55ce0721daa567ba0cec098c81c5",
+      "changes": "Full bilingual caption units and corroborated malformed parallel annotations without numeric coercion"
+    }
+  }
+}

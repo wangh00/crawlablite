@@ -1,0 +1,20 @@
+declare const _default: import("vue").DefineComponent<{}, {
+    id: import("vue").ComputedRef<string>;
+    navItems: import("vue").ComputedRef<FileNavItem[]>;
+    activeNavItem: import("vue").ComputedRef<FileNavItem>;
+    content: import("vue").ComputedRef<string>;
+    fileEditor: import("vue").Ref<any>;
+    onSaveFile: (item: FileNavItem) => Promise<void>;
+    onNavItemDbClick: (item: FileNavItem) => Promise<void>;
+    onNavItemDrop: (draggingItem: FileNavItem, dropItem: FileNavItem) => Promise<void>;
+    onContextMenuNewFile: (item: FileNavItem, name: string) => Promise<void>;
+    onContextMenuNewDirectory: (item: FileNavItem, name: string) => Promise<void>;
+    onContextMenuRename: (item: FileNavItem, name: string) => Promise<void>;
+    onContextMenuClone: (item: FileNavItem, name: string) => Promise<void>;
+    onContextMenuDelete: (item: FileNavItem) => Promise<void>;
+    onContentChange: (value: string) => void;
+    onDropFiles: (files: InputFile[]) => Promise<void>;
+    onTabClick: (tab: FileNavItem) => Promise<void>;
+    defaultExpandedKeys: import("vue").Ref<string[]>;
+}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").VNodeProps & import("vue").AllowedComponentProps & import("vue").ComponentCustomProps, Readonly<import("vue").ExtractPropTypes<{}>>, {}>;
+export default _default;

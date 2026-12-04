@@ -1,0 +1,250 @@
+// Shared visual layer. No timers, animation libraries or per-row enter effects.
+:root {
+  --el-transition-duration: var(--cl-motion-dialog);
+  --el-transition-duration-fast: var(--cl-motion-fast);
+}
+
+.route-motion-shell {
+  height: 100%;
+  min-height: 0;
+  // No permanent transform/will-change: fixed dialogs and editors stay viewport-bound.
+}
+
+.cl-page-enter-active,
+.cl-tab-enter-active {
+  transition: opacity var(--cl-motion-page) var(--cl-motion-ease),
+    transform var(--cl-motion-page) var(--cl-motion-ease);
+}
+
+.cl-page-leave-active,
+.cl-tab-leave-active {
+  pointer-events: none;
+  transition: opacity var(--cl-motion-exit) ease-out,
+    transform var(--cl-motion-exit) ease-out;
+}
+
+.cl-page-enter-from { opacity: 0; transform: translateY(8px); }
+.cl-page-leave-to { opacity: 0; transform: translateY(-4px); }
+.cl-tab-enter-from { opacity: 0; transform: translateY(5px); }
+.cl-tab-leave-to { opacity: 0; transform: translateY(-3px); }
+
+// Element Plus 1.3 dialog transitions: animate the panel, not the fullscreen overlay.
+.dialog-fade-enter-active {
+  animation: cl-overlay-in var(--cl-motion-dialog) var(--cl-motion-ease) both;
+}
+.dialog-fade-leave-active {
+  animation: cl-overlay-out var(--cl-motion-exit) ease-out both;
+}
+.dialog-fade-enter-active .el-overlay-dialog,
+.dialog-fade-leave-active .el-overlay-dialog {
+  animation: none;
+}
+.dialog-fade-enter-active .el-dialog {
+  transform-origin: 50% 0;
+  animation: cl-dialog-in var(--cl-motion-dialog) var(--cl-motion-ease) both;
+}
+.dialog-fade-leave-active .el-dialog {
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: cl-dialog-out var(--cl-motion-exit) ease-out both;
+}
+.fade-in-linear-enter-active .el-message-box {
+  animation: cl-dialog-in var(--cl-motion-dialog) var(--cl-motion-ease) both;
+}
+.fade-in-linear-leave-active .el-message-box {
+  animation: cl-dialog-out var(--cl-motion-exit) ease-out both;
+}
+.el-drawer,
+.el-drawer-fade-enter-active,
+.el-drawer-fade-leave-active {
+  transition-property: opacity, transform;
+  transition-timing-function: var(--cl-motion-ease);
+}
+
+@keyframes cl-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cl-overlay-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes cl-dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cl-dialog-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(0.985); }
+}
+
+// Rounded controls, with stable hit areas and semantic success/danger colors.
+.el-button {
+  transition: color var(--cl-motion-fast) ease,
+    background-color var(--cl-motion-fast) ease,
+    border-color var(--cl-motion-fast) ease,
+    box-shadow var(--cl-motion-fast) ease,
+    transform var(--cl-motion-fast) var(--cl-motion-ease);
+}
+.el-button:not(.is-circle):not(.is-round) {
+  border-radius: var(--cl-control-radius);
+}
+.el-button--small:not(.is-circle):not(.is-round) { border-radius: 9px; }
+.el-button:not(.is-disabled):not(.is-loading):not(.el-button--text):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+}
+.el-button:not(.is-disabled):not(.is-loading):active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+.el-button.is-disabled,
+.el-button.is-loading {
+  transform: none;
+  box-shadow: none;
+}
+.el-button:focus-visible {
+  outline: 2px solid var(--cl-primary-color);
+  outline-offset: 2px;
+}
+.el-button-group > .el-button:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+.el-button-group > .el-button:first-child:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.el-button-group > .el-button:last-child:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.el-input__inner,
+.el-input__wrapper,
+.el-textarea__inner,
+.el-input-number {
+  border-radius: var(--cl-control-radius);
+}
+.el-textarea__inner,
+.el-input__inner,
+.el-input__wrapper {
+  transition: border-color var(--cl-motion-fast) ease,
+    box-shadow var(--cl-motion-fast) ease;
+}
+.el-input-group--append .el-input__inner { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.el-input-group--prepend .el-input__inner { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.el-tag { border-radius: 6px; }
+.el-alert,
+.el-pagination button,
+.el-pagination .el-pager li { border-radius: 8px; }
+.el-card { border-radius: 12px; }
+.el-popper,
+.el-select-dropdown,
+.el-dropdown-menu { border-radius: 10px; }
+.el-dialog:not(.is-fullscreen),
+.el-message-box {
+  max-width: calc(100vw - 32px);
+  border-radius: var(--cl-panel-radius);
+  box-shadow: 0 20px 64px rgba(15, 23, 42, 0.18), 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+.el-dialog__header,
+.el-message-box__header { border-bottom: 1px solid #eef0f3; }
+.el-dialog__footer { border-top: 1px solid #eef0f3; padding-top: 16px; }
+.el-dialog__headerbtn,
+.el-message-box__headerbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  top: 12px;
+  right: 12px;
+  border-radius: 50%;
+  transition: color var(--cl-motion-fast) ease,
+    background-color var(--cl-motion-fast) ease;
+}
+.el-dialog__headerbtn:hover,
+.el-message-box__headerbtn:hover { background-color: #f2f4f7; }
+.el-dialog__headerbtn:focus-visible,
+.el-message-box__headerbtn:focus-visible { outline: 2px solid var(--cl-primary-color); }
+.el-table__body td.el-table__cell { transition: background-color var(--cl-motion-fast) ease; }
+.tabs-view .tab,
+.tabs-view .action-tab { border-radius: 8px; }
+.nav-tabs .el-menu-item,
+.tabs-view .tab,
+.tabs-view .action-tab {
+  transition: color var(--cl-motion-fast) ease,
+    background-color var(--cl-motion-fast) ease,
+    border-color var(--cl-motion-fast) ease;
+}
+
+// Only the primary sidebar is black; detail navigation panels stay readable/light.
+.basic-layout > .sidebar {
+  color: #fff;
+  background-color: #000;
+  flex: 0 0 var(--cl-sidebar-width);
+  width: var(--cl-sidebar-width) !important;
+  border-right: 1px solid #1a1a1a;
+  transition: width var(--cl-sidebar-collapse-transition-duration) var(--cl-motion-ease),
+    flex-basis var(--cl-sidebar-collapse-transition-duration) var(--cl-motion-ease);
+}
+// Keep the logo in place when long submenus need scrolling.
+.basic-layout > .sidebar .sidebar-menu {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #383838 #000;
+}
+.basic-layout > .sidebar .sidebar-menu::-webkit-scrollbar { width: 6px; }
+.basic-layout > .sidebar .sidebar-menu::-webkit-scrollbar-track { background: #000; }
+.basic-layout > .sidebar .sidebar-menu::-webkit-scrollbar-thumb { background: #383838; border-radius: 6px; }
+.basic-layout > .sidebar.collapsed {
+  width: var(--cl-sidebar-width-collapsed) !important;
+  flex-basis: var(--cl-sidebar-width-collapsed);
+}
+.basic-layout > .sidebar .el-menu-item,
+.basic-layout > .sidebar .el-sub-menu__title {
+  color: #fff;
+  margin: 4px 8px;
+  width: calc(100% - 16px);
+  border-radius: 10px;
+  transition: background-color var(--cl-motion-fast) ease,
+    box-shadow var(--cl-motion-fast) ease;
+}
+.basic-layout > .sidebar .el-menu-item.is-active {
+  box-shadow: inset 3px 0 0 #fff;
+}
+.basic-layout > .sidebar .el-menu-item:hover,
+.basic-layout > .sidebar .el-sub-menu__title:hover { background-color: #242424; }
+.basic-layout > .sidebar .el-menu-item:focus-visible,
+.basic-layout > .sidebar .el-sub-menu__title:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+.basic-layout > .sidebar.collapsed .el-menu-item,
+.basic-layout > .sidebar.collapsed .el-sub-menu__title {
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+  border-radius: 0;
+}
+.el-menu--vertical .el-menu--popup { background-color: #000; }
+.el-menu--vertical .el-menu--popup .el-menu-item,
+.el-menu--vertical .el-menu--popup .el-sub-menu__title { color: #fff; }
+
+// Honor the OS accessibility preference without stopping functional loading spinners.
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cl-motion-fast: 1ms;
+    --cl-motion-page: 1ms;
+    --cl-motion-dialog: 1ms;
+    --cl-motion-exit: 1ms;
+    --cl-default-transition-duration: 1ms;
+  }
+  .cl-page-enter-from,
+  .cl-page-leave-to,
+  .cl-tab-enter-from,
+  .cl-tab-leave-to,
+  .el-button:hover,
+  .el-button:active { transform: none !important; }
+  .dialog-fade-enter-active,
+  .dialog-fade-leave-active,
+  .dialog-fade-enter-active .el-dialog,
+  .dialog-fade-leave-active .el-dialog,
+  .fade-in-linear-enter-active .el-message-box,
+  .fade-in-linear-leave-active .el-message-box { animation: none !important; }
+  .el-skeleton.is-animated .el-skeleton__item { animation: none; }
+}

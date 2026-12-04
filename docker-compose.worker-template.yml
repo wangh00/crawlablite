@@ -1,0 +1,30 @@
+# Internal same-host Worker template. start.sh creates independent worker-N services.
+services:
+  worker:
+    init: true
+    image: crawlablite:local
+    environment:
+      CRAWLABLITE_MONGO_USERNAME: "${CRAWLABLITE_MONGO_USER:?Configure .env}"
+      CRAWLABLITE_MONGO_PASSWORD: "${CRAWLABLITE_MONGO_PASSWORD:?Configure .env}"
+      CRAWLABLITE_MONGO_AUTHSOURCE: "crawlablite"
+      CRAWLABLITE_NODE_MASTER: "N"
+      CRAWLABLITE_MONGO_HOST: "mongo"
+      CRAWLABLITE_MONGO_DB: "crawlablite"
+      CRAWLABLITE_GRPC_ADDRESS: "master:9666"
+      CRAWLABLITE_API_ENDPOINT: "http://master:8080/api"
+      CRAWLABLITE_GRPC_AUTHKEY: "${CRAWLABLITE_GRPC_KEY:?Set CRAWLABLITE_GRPC_KEY in .env}"
+      CRAWLABLITE_DOCKER: "N"
+    volumes:
+      - {type: bind, source: ./data/workers/template/metadata, target: /root/.crawlablite, bind: {create_host_path: false}}
+      - {type: bind, source: ./data/workers/template/workspace, target: /workspace, bind: {create_host_path: false}}
+    mem_limit: "${CRAWLABLITE_WORKER_MEMORY:-768m}"
+    cpus: "${CRAWLABLITE_WORKER_CPUS:-1}"
+    pids_limit: 512
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    depends_on:
+      master:
+        condition: service_healthy
+    restart: unless-stopped
+

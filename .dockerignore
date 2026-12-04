@@ -1,0 +1,21 @@
+**/node_modules
+**/dist
+**/vendor
+**/.git
+artifacts
+workspace
+.env
+*.log
+
+**/__pycache__
+**/*.egg-info
+**/build
+
+# Private, portable runtime state; include in offline migration, never in builds/Git.
+data/
+images/
+.crawlablite-portable
+docker-compose.workers.generated.yml
+docker-compose.timezone.generated.yml
+docker-compose.mounts.generated.yml
+data.import.*/

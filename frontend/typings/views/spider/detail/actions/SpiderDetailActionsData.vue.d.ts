@@ -1,0 +1,22 @@
+declare const _default: import("vue").DefineComponent<{}, {
+    t: (path: string, args?: any) => string;
+    ns: string;
+    nsDc: string;
+    store: import("vuex").Store<any>;
+    spiderState: SpiderStoreState;
+    dataCollectionState: DataCollectionStoreState;
+    colName: () => string;
+    exportType: any;
+    displayAllFields: import("vue").Ref<boolean>;
+    onDisplayAllFieldsChange: (val: boolean) => void;
+    inferFields: () => Promise<void>;
+    onClickInferDataFieldsTypes: () => Promise<void>;
+    dedupEnabled: import("vue").Ref<boolean>;
+    onDedupEnabledChange: (val: boolean) => Promise<void>;
+    dedupType: import("vue").Ref<string>;
+    onDedupTypeChange: (val: string) => Promise<void>;
+    onClickDedupFields: () => void;
+    readonly DEDUP_TYPE_IGNORE: string;
+    readonly DEDUP_TYPE_OVERWRITE: string;
+}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").VNodeProps & import("vue").AllowedComponentProps & import("vue").ComponentCustomProps, Readonly<import("vue").ExtractPropTypes<{}>>, {}>;
+export default _default;

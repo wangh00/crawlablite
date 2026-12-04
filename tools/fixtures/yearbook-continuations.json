@@ -1,0 +1,38 @@
+[
+  {
+    "name": "2026_11_18_11_46_53_N2026010216000037.xls",
+    "sha256": "79582d66d6493170a3eb52ce305ad22428f560f35b9215e6ef4380bfa7988c53",
+    "records": 47,
+    "columns": 17,
+    "numeric_cells": 752,
+    "blocks": 2,
+    "before_summary_rows_semantic_sha256": "0cef86901996b1b8249e627fe6cbfee11c07624eb3154b67cf7c78f3f81911f4"
+  },
+  {
+    "name": "2026_11_18_11_50_50_N2026010216000028.xls",
+    "sha256": "600fb77b6a7d9a724363783681f293b646f4bf8acd685ad3d871d84e9dddf271",
+    "records": 32,
+    "columns": 26,
+    "numeric_cells": 768,
+    "blocks": 3,
+    "before_summary_rows_semantic_sha256": "fa5c2eb3c7f6fefe961da46afacb9de94a501b8f09d9efe778d69179bcd72e47"
+  },
+  {
+    "name": "2026_11_18_11_53_21_N2026010216000080.xls",
+    "sha256": "a231bcc97827372c6662b22cbd5f8e148bd3ed96f8c55fc3e815176678eef762",
+    "records": 32,
+    "columns": 60,
+    "numeric_cells": 1856,
+    "blocks": 7,
+    "before_summary_rows_semantic_sha256": "fd0e255836e5247cb9f34e3e4132f679aaa876ffac6a738ef53dd526db463427"
+  },
+  {
+    "name": "2026_11_18_11_55_59_N2026070060000446.xls",
+    "sha256": "acac9637550c4044eadae6cb5779f4a7e801eff0d806a18b9b2990c5f5c77ddc",
+    "records": 188,
+    "columns": 75,
+    "numeric_cells": 12223,
+    "blocks": 30,
+    "before_summary_rows_semantic_sha256": "137a7ee8f72a6e390900498a5e0bd45f5e74f3fcb5d0382a82d9aa1487918507"
+  }
+]

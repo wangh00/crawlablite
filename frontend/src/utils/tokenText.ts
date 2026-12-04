@@ -1,0 +1,51 @@
+export const tokenZh = {
+  create:'新建令牌', secret:'完整令牌', selectedShort:'个限定爬虫', name:'名称', prefix:'令牌标识', scope:'权限范围', status:'状态', expires:'到期时间', used:'最近使用',
+  read:'只读', run:'运行任务', manage:'管理爬虫', full:'平台管理（高权限）', active:'有效', legacy:'有效（历史）', legacyScope:'跟随账号权限', expired:'已过期', revoked:'已撤销',
+  deleteToken:'删除',deleteTitle:'删除令牌',deleteMessage:'删除后将移除完整记录，并拒绝此凭证的新请求，无法恢复。已启动任务不受影响。',
+  legacyDelete:'历史凭证可能与其他历史令牌或旧登录会话同值，同值凭证也将失效；仅保留安全拦截所需的不可逆指纹。',
+  deletedOK:'令牌已删除',deleteError:'删除结果未获完整确认，请刷新列表核对，不要盲目重复操作。',deleteRefreshError:'令牌已删除，但列表刷新失败，请手动刷新。',
+  neverUsed:'尚未使用', revoke:'撤销', revokeTitle:'撤销令牌', revokeMessage:'撤销后，使用此令牌的新请求将立即被拒绝；已启动的任务不会自动停止。',
+  legacyRevoke:'旧版令牌可能与其他旧令牌或旧登录会话同值，撤销会使相同值一起失效。新令牌与登录会话独立。',
+  cancel:'取消', close:'关闭', revokedOK:'令牌已撤销',revokeError:'操作结果未获完整确认，请刷新列表核对，不要盲目重复操作。', actions:'操作', search:'搜索令牌', connect:'连接 Skill', intro:'完整令牌仅创建时显示一次；撤销保留记录，删除移出列表。',
+  createHint:'默认允许读取和运行任务，不能更改命令、修改代码、删除爬虫或管理用户。账号原有权限仍然生效。',
+  namePlaceholder:'例如：本机 AI 助手', lifetime:'有效期', days:'天', range:'爬虫范围', all:'全部有权访问的爬虫（含今后新增）', selected:'仅选中的爬虫',
+  selectHint:'仅限制 API 访问范围，不是爬虫代码或节点的运行沙箱。最多选择100个。', searchSpiders:'搜索爬虫名称', noSpiders:'没有可选择的爬虫',
+  loading:'正在加载…', loadError:'爬虫列表加载失败，请重试。', reload:'重新加载', limited:'仅显示前1000个爬虫。', required:'请输入名称，并至少选择一个限定爬虫。',
+  fullWarning:'平台管理允许当前管理员账号的高权限操作，包括管理用户和设置。仅在确实需要时使用。',
+  acknowledge:'我了解平台管理权限的风险', createButton:'创建令牌', creating:'正在创建…',
+  createError:'创建未获确认。请刷新令牌列表检查，不要盲目重复创建。', once:'现在复制并妥善保管。关闭窗口后无法再次查看完整令牌；丢失后只能重新创建。',
+  copy:'复制令牌', copied:'已复制', copyError:'复制失败，请手动选择复制。', show:'显示', hide:'隐藏', result:'令牌创建成功',
+  manageHint:'可修改爬虫代码、文件、计划和结果等资源，但不能管理用户、系统设置或其他令牌。',
+  helpIntro:'令牌只是访问凭证。还需把 Skill 添加到你的 AI 工具，并配置该工具运行环境中的两个变量。',
+  download:'下载 Skill 包', downloading:'正在下载…', downloadError:'下载失败，请稍后重试。', step1:'1. 添加 Skill', step1Body:'下载并解压，将 crawlablite-control 文件夹放入所用 AI 工具的 Skill 目录。此操作不会自动安装到本机。',
+  step2:'2. 配置连接', base:'API 地址', envHint:'在运行 Skill 的同一环境中配置。下面安全输入令牌，不会把它直接写入命令历史；不要把令牌贴进聊天、源码或配置仓库。',
+  windows:'Windows / PowerShell', unix:'Linux / macOS', step3:'3. 验证连接', checkHint:'在 Skill 目录中运行 check，核对账号、权限、限定爬虫和到期时间。成功前不要启动任务。',
+};
+export const tokenEn: typeof tokenZh = {
+  create:'New token',secret:'Complete token',selectedShort:'selected crawlers',name:'Name',prefix:'Token identifier',scope:'Permissions',status:'Status',expires:'Expires',used:'Last used',
+  read:'Read only',run:'Run tasks',manage:'Manage crawlers',full:'Platform administration (high privilege)',active:'Active',legacy:'Active (historical)',legacyScope:'Account permissions',expired:'Expired',revoked:'Revoked',
+  deleteToken:'Delete',deleteTitle:'Delete token',deleteMessage:'Permanently removes the full record and rejects new requests using this credential. Running tasks are not stopped.',
+  legacyDelete:'Historical credentials may match other old tokens or login sessions; all identical credentials become unusable. Only irreversible denial fingerprints are retained.',
+  deletedOK:'Token deleted',deleteError:'Deletion was not fully confirmed. Refresh the list to check before retrying.',deleteRefreshError:'Token deleted, but the list could not refresh. Refresh it manually.',
+  neverUsed:'Not used yet',revoke:'Revoke',revokeTitle:'Revoke token',revokeMessage:'New requests using this token will be rejected immediately. Existing tasks will not be stopped.',
+  legacyRevoke:'Legacy credentials may match other old tokens or login sessions. Revoking one invalidates all identical values. New tokens are independent of sessions.',
+  cancel:'Cancel',close:'Close',revokedOK:'Token revoked',revokeError:'The result was not fully confirmed. Refresh the list to check before retrying.',actions:'Actions',search:'Search tokens',connect:'Connect Skill',intro:'Secrets are shown once. Revoke keeps the record; delete removes it from the list.',
+  createHint:'By default, permits reading and running tasks, not replacing commands, editing code, deleting crawlers or managing users. Account permissions still apply.',
+  namePlaceholder:'e.g. Local AI assistant',lifetime:'Lifetime',days:'days',range:'Crawler access',all:'All accessible crawlers, including future ones',selected:'Selected crawlers only',
+  selectHint:'Limits API access, not crawler code or node execution. Maximum 100 crawlers.',searchSpiders:'Search crawler names',noSpiders:'No crawlers available',
+  loading:'Loading…',loadError:'Could not load crawlers. Please retry.',reload:'Reload',limited:'Only the first 1,000 crawlers are listed.',required:'Enter a name and select at least one crawler when restricted.',
+  fullWarning:'Platform administration permits high-privilege operations available to this administrator, including users and settings. Use only when necessary.',
+  acknowledge:'I understand the risks of platform administration',createButton:'Create token',creating:'Creating…',
+  createError:'Creation was not confirmed. Refresh the token list to check before trying again.',once:'Copy and store it securely now. The complete credential cannot be retrieved after closing; create a replacement if lost.',
+  copy:'Copy token',copied:'Copied',copyError:'Copy failed. Please select and copy it manually.',show:'Show',hide:'Hide',result:'Token created',
+  manageHint:'May edit crawler code, files, schedules and results, but not users, system settings or other tokens.',
+  helpIntro:'A token is only a credential. Add the Skill to your AI tool and configure two variables in its execution environment.',
+  download:'Download Skill',downloading:'Downloading…',downloadError:'Download failed. Please retry later.',step1:'1. Add the Skill',step1Body:'Download and extract the package. Put crawlablite-control in your AI tool’s Skill directory. This does not install it on this machine automatically.',
+  step2:'2. Configure the connection',base:'API base URL',envHint:'Configure the environment that runs the Skill. The examples prompt for the token rather than writing it to command history. Never put it in chat, source code or versioned configuration.',
+  windows:'Windows / PowerShell',unix:'Linux / macOS',step3:'3. Verify the connection',checkHint:'Run check from the Skill directory. Verify the account, permissions, allowed crawlers and expiry before starting tasks.',
+};
+export const accessStatus = (row: Token, now = Date.now()): string => {
+  if(row.revoked_at || row.status === 'revoked') return 'revoked';
+  if(!row.expires_at || Date.parse(row.expires_at) <= now) return 'expired';
+  return row.kind === 'legacy' ? 'legacy' : 'active';
+};

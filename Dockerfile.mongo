@@ -1,0 +1,3 @@
+ARG MONGO_IMAGE=mongo@sha256:e43605102083aca04677b02446d9289ef495b0e97251d298c9840abe1f0256a1
+FROM ${MONGO_IMAGE}
+LABEL org.opencontainers.image.title="crawlablite-mongo" org.opencontainers.image.version="4.2"

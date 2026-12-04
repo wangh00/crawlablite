@@ -1,0 +1,8 @@
+{
+  "entity/request.proto": "6195f2e90ce435570203a27374abcf2636ff9dab8fddbf73e65377f68b3bb888",
+  "entity/response.proto": "34da932507474359af18582cdcb06735f3be4b315ab9acb87441d901ffff3320",
+  "entity/response_code.proto": "7c0bee7aea4d57729e7507bbfa4809ca0f6fe806341a8eaa275b4c0f3757a555",
+  "entity/stream_message.proto": "0642e8260e2d9fff8b645552181a5da404bb12cb5a0fa2d448b1195193a1634a",
+  "entity/stream_message_code.proto": "b08b2b5e1a4b8ad3ca78bf89a3e211ff9ae65d06a49ab4d153e4e4c11f0c15f8",
+  "services/task_service.proto": "2bb62e22dd1e2b208028a0e75583d9a2da354a3ca8bf94673f74690d2a6cf93f"
+}

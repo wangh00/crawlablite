@@ -1,0 +1,79 @@
+name: crawlablite
+# Linux start.sh merges a generated, read-only host timezone mount for nodes.
+# Direct Compose users: see docs/TASK-LOGS.md (host timezone).
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+x-mongo-auth: &mongo-auth
+  CRAWLABLITE_MONGO_USERNAME: "${CRAWLABLITE_MONGO_USER:?Configure .env}"
+  CRAWLABLITE_MONGO_PASSWORD: "${CRAWLABLITE_MONGO_PASSWORD:?Configure .env}"
+  CRAWLABLITE_MONGO_AUTHSOURCE: "crawlablite"
+services:
+  master:
+    init: true
+    image: crawlablite:local
+    build: .
+    ports:
+      - "${CRAWLABLITE_PORT:-8080}:8080"
+    environment:
+      <<: *mongo-auth
+      CRAWLABLITE_NODE_MASTER: "Y"
+      CRAWLABLITE_NODE_NAME: "master"
+      CRAWLABLITE_MONGO_HOST: "mongo"
+      CRAWLABLITE_MONGO_DB: "crawlablite"
+      CRAWLABLITE_GRPC_ADDRESS: "localhost:9666"
+      CRAWLABLITE_GRPC_AUTHKEY: "${CRAWLABLITE_GRPC_KEY:?Set CRAWLABLITE_GRPC_KEY in .env}"
+    volumes:
+      - {type: bind, source: ./data/metadata, target: /root/.crawlablite, bind: {create_host_path: false}}
+      - {type: bind, source: ./data/workspace, target: /workspace, bind: {create_host_path: false}}
+      - {type: bind, source: ./data/logs, target: /var/log/crawlablite, bind: {create_host_path: false}}
+      - {type: bind, source: ./data/files, target: /data, bind: {create_host_path: false}}
+    healthcheck:
+      test: ["CMD", "python", "/app/tools/healthcheck.py"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+    mem_limit: "${CRAWLABLITE_MASTER_MEMORY:-1024m}"
+    cpus: "${CRAWLABLITE_MASTER_CPUS:-2}"
+    pids_limit: 512
+    logging: *logging
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mongo:
+    image: crawlablite-mongo:4.2
+    build:
+      context: .
+      dockerfile: Dockerfile.mongo
+    command: ["mongod", "--auth", "--bind_ip_all"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "${CRAWLABLITE_MONGO_ADMIN_USER:?Configure .env}"
+      MONGO_INITDB_ROOT_PASSWORD: "${CRAWLABLITE_MONGO_ADMIN_PASSWORD:?Configure .env}"
+      MONGO_INITDB_DATABASE: crawlablite
+      MONGO_APP_USERNAME: "${CRAWLABLITE_MONGO_USER:?Configure .env}"
+      MONGO_APP_PASSWORD: "${CRAWLABLITE_MONGO_PASSWORD:?Configure .env}"
+    # Authenticated LAN access remains available.
+    logging: *logging
+    mem_limit: "${CRAWLABLITE_MONGO_MEMORY:-512m}"
+    cpus: "${CRAWLABLITE_MONGO_CPUS:-1}"
+    pids_limit: 256
+    ports:
+      - "${CRAWLABLITE_MONGO_BIND:-0.0.0.0}:${CRAWLABLITE_MONGO_PORT:-27017}:27017"
+    volumes:
+      - {type: bind, source: ./data/mongo, target: /data/db, bind: {create_host_path: false}}
+      - {type: bind, source: ./data/mongo-config, target: /data/configdb, bind: {create_host_path: false}}
+      - ./scripts/mongo-init.sh:/docker-entrypoint-initdb.d/10-crawlablite.sh:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          mongo --quiet --username "$$MONGO_APP_USERNAME" --password "$$MONGO_APP_PASSWORD"
+          --authenticationDatabase crawlablite crawlablite --eval 'db.tasks.findOne(); quit(0)' >/dev/null 2>&1
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+

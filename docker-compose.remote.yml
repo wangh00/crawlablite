@@ -1,0 +1,6 @@
+# Expose gRPC only to a trusted network; never make 9666 public.
+# docker compose -f docker-compose.yml -f docker-compose.remote.yml up -d
+services:
+  master:
+    ports:
+      - "${CRAWLABLITE_GRPC_BIND:-127.0.0.1}:9666:9666"

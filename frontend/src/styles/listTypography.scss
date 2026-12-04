@@ -1,0 +1,104 @@
+// One locally served variable font, shared with menus, forms and dialogs.
+// Its Unicode subsets load on demand; commands and logs keep their own monospace.
+:root.crawlablite-refined {
+  --cl-list-font: var(--cl-ui-font);
+  --cl-list-mono: 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei UI', monospace;
+
+  .list-layout .el-table, .list-layout:not(.task-list) .el-table,
+  .mount-page .mount-table, .result-table, .python-environments-page .inventory table {
+    font-family: var(--cl-list-font);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #344054;
+    font-variant-numeric: tabular-nums;
+  }
+  .list-layout .el-table th.el-table__cell, .list-layout:not(.task-list) .el-table th.el-table__cell,
+  .mount-page .mount-table th, .result-table th,
+  .python-environments-page .inventory th {
+    font-family: var(--cl-list-font);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 22px;
+    color: #475467;
+  }
+  .list-layout .el-table th.el-table__cell .cell,
+  .list-layout .el-table .table-header .label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 22px;
+  }
+  .list-layout .el-table td.el-table__cell .cell {line-height: 23px;}
+  .list-layout .el-table .nav-link {font-size: 14px; color: #344054;}
+  .list-layout .el-table .nav-link:hover {color: #18181b;}
+  .list-layout .el-table td.name, .list-layout .el-table td.username {font-weight: 600; color: #18181b;}
+
+  // Names are the first scan anchor, not the same weight as every value.
+  .list-layout .el-table td.name .nav-link,
+  .list-layout .el-table td.name .title,
+  .list-layout .el-table td.username .nav-link,
+  .spider-list .modern-spider-title .nav-link,
+  .task-list .task-identity-name, .mobile-task-card .task-identity-name {
+    font-family: var(--cl-list-font);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 23px;
+    color: #18181b;
+  }
+  .task-list .task-identity-meta, .mobile-task-card .task-identity-meta {
+    font-family: var(--cl-list-font);
+    font-size: 12px;
+    line-height: 19px;
+    color: #667085;
+  }
+  .task-list .task-identity-meta code, .mobile-task-card .task-identity-meta code {
+    font-family: var(--cl-list-mono);
+    font-size: 11px;
+    color: #667085;
+  }
+  .list-layout .el-table .time, .spider-list .modern-last-run {
+    font-size: 13px;
+    line-height: 21px;
+    color: #667085;
+  }
+  .spider-list .modern-run-count, .spider-list .modern-spider-description {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #667085;
+  }
+  .list-layout .el-table .el-tag.task-status {font-size: 13px; font-weight: 500; line-height: 20px;}
+  .list-layout .el-table td.stat_runtime_duration,
+  .list-layout .el-table .task-results-link,
+  .list-layout .el-table .modern-result-count {
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .list-layout .el-table .task-progress .phase-line strong,
+  .list-layout .el-table .task-progress .phase-name {font-size: 13px; font-weight: 500;}
+  .list-layout .el-table .task-progress .progress-meta,
+  .list-layout .el-table .task-progress .phase-line strong small {font-size: 12px;}
+  .list-layout .el-table .task-progress .not-reported {font-size: 13px; color: #667085;}
+
+  // Commands are text only. Truncate visually; title keeps the full value.
+  .spider-list .spider-entry-command {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 500 13px/23px var(--cl-list-mono);
+    color: #344054;
+  }
+  .mount-table code, .result-table code, .python-environments-page .inventory code {
+    font-family: var(--cl-list-mono);
+    font-size: 13px;
+    line-height: 22px;
+  }
+  .mount-table td strong {font-size: 14px; font-weight: 600;}
+  .mount-page .mount-table td {font-size: 14px; color: #344054;}
+  .mount-table small {font-size: 12px; color: #667085;}
+  .mount-table .status {font-size: 12px; font-weight: 500;}
+  .result-table .result-value {font: inherit;}
+  .mobile-task-card {font-family: var(--cl-list-font);}
+}

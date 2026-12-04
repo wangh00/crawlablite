@@ -1,0 +1,44 @@
+// Header regression: template compilation and component setup with mocked store/router.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const vue=require('../frontend/node_modules/vue');
+const compiler=require('../frontend/node_modules/@vue/compiler-sfc');
+const ts=require('../frontend/node_modules/typescript');
+const filename=path.join(__dirname,'../frontend/src/layouts/components/Header.vue');
+const source=fs.readFileSync(filename,'utf8');
+const parsed=compiler.parse(source,{filename});
+assert.deepEqual(parsed.errors,[]);
+const rendered=compiler.compileTemplate({source:parsed.descriptor.template.content,filename,id:'header-regression'});
+assert.deepEqual(rendered.errors,[]);
+const elements=[];
+function visit(node){if(node.type===1)elements.push(node);for(const c of node.children||[])visit(c)}
+visit(parsed.descriptor.template.ast);
+assert.equal(elements.filter(n=>n.tag==='iframe').length,0);
+assert.equal(elements.filter(n=>n.tag==='el-link').length,0);
+assert.equal(elements.filter(n=>n.tag==='el-dropdown').length,2);
+assert.equal(/ghbtns\.com|click_header_pro|click_header_docs|https?:\/\//.test(source),false);
+const pathUtils={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(__dirname,'../frontend/src/utils/path.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,pathUtils);
+const commits=[],routes=[],removed=[],languages=[];
+const store={state:{layout:{sidebarCollapsed:false}},getters:{'user/me':{username:'fixture'},'layout/normalizedMenuItems':[{path:'/spiders',title:'fixture.section'}]},commit:(...a)=>commits.push(a)};
+const context={exports:{},setTimeout:fn=>fn(),localStorage:{removeItem:key=>removed.push(key)},require(name){
+ if(name==='vue')return vue;
+ if(name==='vuex')return {useStore:()=>store};
+ if(name==='vue-router')return {useRouter:()=>({push:p=>routes.push(p)}),useRoute:()=>({path:'/spiders/fixture/dependencies'})};
+ if(name==='vue-i18n')return {useI18n:()=>({t:(key,args,options)=>options?.locale||key,locale:{value:'zh'}})};
+ if(name==='@/utils/path')return pathUtils.exports;
+ if(name==='@/utils/i18n')return {setGlobalLang:lang=>languages.push(lang)};
+ if(name==='@/components/icon/UiIcon.vue')return {default:{}};
+ if(name==='@/utils/theme')return {useTheme:()=>({isDark:vue.ref(false),toggleTheme(){}})};
+ if(name==='@element-plus/icons')return {ArrowDown:{}};
+ throw new Error('Unexpected import: '+name);
+}};
+vm.runInNewContext(ts.transpileModule(parsed.descriptor.script.content,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,context);
+const ui=context.exports.default.setup();
+assert.equal(ui.currentSectionTitle.value,'fixture.section');
+assert.equal(ui.username.value,'fixture');
+assert.equal(ui.sidebarCollapsed.value,false);
+assert.equal(ui.langName.value,'zh');
+ui.setLang('en');assert.deepEqual(languages,['en']);assert.deepEqual(commits.pop(),['common/setLang','en']);
+ui.onClickMySettings();assert.equal(routes.pop(),'/misc/my-settings');
+ui.onLogout();assert.deepEqual(removed,['token']);assert.deepEqual(commits.pop(),['user/resetMe']);assert.equal(routes.pop(),'/login');
+console.log('Header regression: 16 assertions passed (template compile + mocked component setup)');

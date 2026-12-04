@@ -1,0 +1,10 @@
+# Optional thin upgrade of the existing immutable environment; no app/user state.
+# Build this preparation target once, then pass its immutable ID to the offline
+# prebuilt runtime builder. Do not install tool dependencies in crawler venvs.
+ARG BASE_IMAGE=crawlablite-runtime:node22-py311-sdk040-cifs1
+FROM ${BASE_IMAGE}
+COPY tools/yearbook/requirements.txt /tmp/crawlablite-tool-requirements.txt
+RUN python3 -m venv /opt/crawlablite/tools-venv \
+    && /opt/crawlablite/tools-venv/bin/python -m pip install --no-cache-dir -r /tmp/crawlablite-tool-requirements.txt \
+    && rm -f /tmp/crawlablite-tool-requirements.txt
+LABEL org.crawlablite.runtime-environment="1"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Crawlablite 爬虫接入改造"
+  short_description: "最小适配已有爬虫的运行、入库、进度与NAS路径，保留原框架和业务逻辑"
+  default_prompt: "使用 $crawlablite-adapt 分析当前爬虫项目，保留原框架和采集存储逻辑，完成所需运行、参数和结果适配，核验平台能力后按需接入任务进度及NAS挂载路径，并说明验证状态。"

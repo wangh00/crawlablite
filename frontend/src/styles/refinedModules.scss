@@ -1,0 +1,228 @@
+// Extend the approved task-page visual language to the existing modules.
+// No route/action/data/permission changes; editors and log consoles keep their own themes.
+:root.crawlablite-refined {
+  --cl-success-color: #2f6b50;
+  --cl-success-plain-color: #edf5f0;
+  --cl-info-medium-light-color: #c9d1da;
+  --cl-container-white-bg: #fff;
+  --cl-disabled-bg-color: #f7f9fb;
+  --cl-disabled-border-color: #e5e9ef;
+  --cl-disabled-color: #98a2af;
+  --cl-nav-sidebar-width: 210px;
+  --cl-nav-sidebar-border-color: #e9edf2;
+  --cl-nav-sidebar-item-height: 42px;
+  --cl-nav-sidebar-search-height: 48px;
+  --cl-nav-actions-item-color: #667382;
+
+  // Shared page headings and list chrome, including empty lists.
+  .refined-list-heading {margin: 0 0 24px;}
+  // Title-only headings: remove spacing previously reserved for subtitles.
+  :is(.task-page-heading, .guide-section-heading, .home-panel-heading, .node-heading) :is(h1,h2),
+  .python-environments-page>.page-heading :is(h1,h2) {margin-bottom: 0;}
+  :is(.refined-list-heading, .modern-list-heading, .home-heading, .guide-heading, .mount-heading, .runtime-heading) h1 {
+    margin: 0; color: #17212f; font-size: 25px; font-weight: 650; line-height: 1.35; letter-spacing: -.5px;
+  }
+  :is(.refined-list-heading, .modern-list-heading, .home-heading, .guide-heading, .mount-heading, .runtime-heading) p {
+    margin: 7px 0 0; color: #6b7280; font-size: 13px; line-height: 1.7;
+  }
+  .container-body>.route-motion-shell>.list-layout,
+  .spider-list-page:not(.embedded), .home-dashboard, .usage-guide, .runtime-environments, .mount-page {padding: 28px;}
+  .container-body>.route-motion-shell>.list-layout {min-width: 0; box-sizing: border-box;}
+  .modern-list-heading {margin-bottom: 24px;}
+  .modern-list-heading .heading-count {font-size: 12px; color: #8692a0; font-weight: 400;}
+  .list-layout:not(.task-list)>.content {background: #fff; border: 0; border-radius: 0; overflow: visible;}
+  .list-layout:not(.task-list) .nav-actions {padding: 0 0 16px; min-height: 0 !important; border: 0; overflow: visible; align-items: center; gap: 10px;}
+  .list-layout .nav-action-group {align-items: center; flex-wrap: wrap; row-gap: 8px;}
+  .list-layout .nav-action-item {display: inline-flex; align-items: center; min-height: 34px;}
+  .list-layout .filter-select {display: inline-flex; align-items: center; gap: 7px;}
+  .list-layout .filter-select .label {font-size: 12px; font-weight: 400; color: #6b7280;}
+  .list-layout:not(.task-list) .el-table {
+    border: 1px solid #e5e9ef; border-radius: 7px; font-size: 13px; color: #455161;
+    --el-table-border-color: #e9edf2; --el-table-row-hover-background-color: #fafbfd;
+  }
+  .list-layout:not(.task-list) .el-table th.el-table__cell {height: 43px; padding: 8px 0; background: #fcfdfe; color: #748191; font-size: 12px; font-weight: 500; border-bottom: 1px solid #e6ebf0;}
+  .list-layout:not(.task-list) .el-table td.el-table__cell {height: 60px; padding: 10px 0; border-bottom: 1px solid #edf0f4; background: #fff;}
+  .list-layout:not(.task-list) .el-table tr:last-child td.el-table__cell {border-bottom: 0;}
+  .list-layout:not(.task-list) .el-table .cell {padding-left: 16px; padding-right: 16px;}
+  .list-layout .el-table .el-table-column--selection .cell {padding: 0 9px;}
+  .list-layout:not(.task-list) .el-table.el-table--border th.el-table__cell:not(.gutter) {border-right: 1px solid var(--ui-table-divider, #e5e9ef);}
+  .list-layout .el-table.el-table--border th.el-table__cell:not(.gutter):not(.el-table-column--selection):not(.actions)::after {
+    content: ''; position: absolute; top: 50%; right: 1px; width: 2px; height: 14px;
+    border-radius: 2px; background: var(--ui-table-resize-handle, #b8c3cc); transform: translateY(-50%); pointer-events: none;
+  }
+  .list-layout .el-table.el-table--border th.el-table__cell:hover::after {background: var(--ui-table-resize-hover, #527b63);}
+  .list-layout .el-table__column-resize-proxy {border-left: 2px solid var(--ui-table-resize-proxy, #527b63); pointer-events: none;}
+  .list-layout .nav-link {color: #435767; font-size: 13px;}
+  .list-layout .nav-link:hover {color: #2f6b50; text-decoration: underline; text-underline-offset: 3px;}
+  .list-layout td.actions .el-button {width: 30px; height: 30px; min-height: 30px; padding: 7px; border-color: #e2e7ed; border-radius: 5px; color: #7e8b99; box-shadow: none;}
+  .list-layout td.actions .el-button:not(:disabled):hover {color: #2f6b50; border-color: #bdd0c3; background: #f6faf7;}
+  .list-layout:not(.task-list) .table-footer {min-height: 64px; padding: 16px 0 0; gap: 12px;}
+  .list-layout .table-actions .el-button {background: #fff; border: 1px solid #e2e7ed; color: #7e8b99; border-radius: 5px;}
+  .el-table__empty-text {font-size: 13px; color: #8994a2;}
+  .el-tag {font-size: 12px; font-weight: 400; border-radius: 5px;}
+  .el-tag--info {color: #6b7787; background: #f6f8fa; border-color: #e5e9ef;}
+  .el-tag--success {color: #477657; background: #f0f7f2; border-color: #dfece3;}
+  .el-tag--danger {color: #ad6254; background: #fff5f2; border-color: #f0dfd9;}
+  .el-tag--warning {color: #9c804c; background: #fcf8ef; border-color: #ede3ce;}
+  .el-pagination .el-input__inner {height: 32px; line-height: 32px;}
+  .spider-list .modern-spider-title .nav-link {font-size: 14px; font-weight: 500; color: #344454;}
+  .modern-spider-name p, .modern-last-run, .modern-muted {color: #7c8795;}
+  .modern-last-run {font-size: 12px;}
+  .modern-result-count {color: #5a7264; font-size: 13px;}
+  .token-intro {color: #85919e;}
+  .token-help-button {border-color: #dfe6ec; background: #fff; color: #526575;}
+
+  // Detail navigation, forms and action bars. Preserve the file editor/terminal canvas.
+  .detail-layout>.sidebar {border-color: var(--ui-detail-divider, #e9edf2); background: #fafbfc;}
+  .detail-layout>.content {min-width: 0; background: #fff;}
+  .detail-layout .nav-sidebar {background: #fafbfc; color: #586777;}
+  .detail-layout .nav-sidebar .search {padding: 8px 10px; height: 48px; border-bottom-color: var(--ui-detail-divider, #edf0f3);}
+  .detail-layout .nav-sidebar .el-menu {background: transparent;}
+  .detail-layout .nav-sidebar .el-menu-item {font-size: 12px; height: 42px; line-height: 42px; color: #667382;}
+  .detail-layout .nav-sidebar .el-menu-item.is-active {background: #eaf0ec; color: #2f6046;}
+  .detail-layout .nav-tabs {min-width: 0; border-bottom: 1px solid var(--ui-detail-divider, #e9edf2); background: #fff;}
+  .detail-layout .nav-tabs .el-menu {background: #fff; min-width: 0; overflow-x: auto;}
+  .detail-layout .nav-tabs .el-menu-item {font-size: 13px; color: #748090;}
+  .detail-layout .nav-tabs .el-menu-item.is-active {color: #2f6b50; border-bottom-color: #2f6b50;}
+  .detail-layout .nav-tabs .toggle, .detail-layout .actions-toggle {color: #81909f; border-color: var(--ui-detail-divider, #edf0f3);}
+  .detail-layout>.content>.nav-actions {padding: 11px 20px; border-bottom: 1px solid var(--ui-detail-divider, #edf0f3); min-height: 57px; box-sizing: border-box; background: #fff;}
+  .detail-layout .content-container {background: #fff; min-height: 0;}
+  .detail-layout .form {font-size: 13px;}
+  .el-form-item__label {font-size: 12px; color: #526171; font-weight: 500;}
+  .el-form-item__error {font-size: 11px;}
+  .el-dialog__header {padding: 22px 24px 18px;}
+  .el-dialog__body {color: #526171; font-size: 13px; padding: 20px 24px;}
+  .el-dialog__footer {border-top: 1px solid #edf0f3; padding: 16px 24px; background: #fff;}
+  .el-drawer.spider-create-drawer {color: #435264;}
+  .spider-create-drawer .el-drawer__header, .spider-create-drawer .el-drawer__footer {border-color: #e9edf2;}
+  .create-drawer-title h2 {color: #17212f; font-size: 23px;}
+  .create-purpose {color: #7c8998; letter-spacing: .4px;}
+  .create-guide {background: #fafbfc; border-color: #e9edf2;}
+  .create-project-icon {background: #f1f5f3; border-color: #e0e9e3; color: #557662; border-radius: 8px;}
+  .create-guide h3, .create-next strong {color: #44586a;}
+  .create-guide-intro, .create-next li span, .create-hint {color: #81909f;}
+  .create-no-run {color: #557662; background: #edf5f0;}
+  .create-next {border-color: #e4e9ef;}
+  .create-section {border-color: #e9edf2;}
+  .create-section h3 {color: #344454; font-weight: 600;}
+  .create-fold {border-color: #e5e9ef;}
+  .create-fold summary {color: #68798a;}
+  .create-batch-link {color: #728294;}
+  .el-drawer.spider-create-drawer .el-button.create-submit {background: #2f6b50; border-color: #2f6b50;}
+  .el-drawer.spider-create-drawer .el-button.create-submit:not(:disabled):hover {background: #285c45; border-color: #285c45;}
+  .modern-run-dialog .el-dialog__header, .modern-run-dialog .el-dialog__footer {border-color: #e9edf2; background: #fff;}
+  .run-dialog-title h2 {color: #17212f;}
+  .run-dialog-title p, .run-dialog-title p span, .field-hint, .run-footer-hint {color: #81909f;}
+  .run-section, .advanced-toggle, .run-parameter-tools {border-color: #e9edf2;}
+  .parameter-heading label, .modern-run-form .el-form-item__label {color: #526171;}
+  .modern-run-form .run-command-card .el-form-item__label {color: #d8e8df;}
+  .modern-run-form .run-command-card .field-hint {color: #b2cbbf;}
+  .parameter-mode {background: #f2f5f7;}
+  .parameter-mode button.selected {color: #386148;}
+
+  // Home dashboard: same live statistics, lighter neutral surfaces.
+  .home-heading {margin-bottom: 24px;}
+  .home-metric, .home-panel {border-color: #e5e9ef; border-radius: 8px; box-shadow: none;}
+  .home-metric {padding: 18px 20px; color: #263442;}
+  .home-metric.is-link:hover {background: #fafcfd; border-color: #c8d6cd;}
+  .home-metric-label {color: #667382; font-size: 12px;}
+  .home-metric-icon {color: #738a7b; background: #f1f5f3; border-radius: 6px;}
+  .home-metric-value {color: #263442; font-weight: 600; font-size: 28px;}
+  .home-metric.has-errors .home-metric-value {color: #ad6254;}
+  .home-metric.has-errors .home-metric-icon {color: #ad6254; background: #fff5f2;}
+  .home-metric-hint, .home-updated {color: #8a96a3;}
+  .home-panel-heading {border-color: #edf0f3;}
+  .home-panel-heading h2 {color: #354454; font-size: 14px;}
+  .home-panel-heading p, .home-period {color: #8994a2;}
+  .home-period {background: #f6f8fa;}
+  .home-distribution-name {color: #667382;}
+  .home-distribution-count {color: #455767;}
+  .home-distribution-count small {color: #8a96a3;}
+  .home-share-track {background: #f0f3f6;}
+  .home-panel-link {color: #5c7b68;}
+
+  // Runtime and mount managers: native forms, inventories and installation logs remain functional.
+  .runtime-environments, .mount-page, .python-environments-page, .node-runtime-page {color: #455767;}
+  .runtime-heading .eyebrow {display: none;}
+  .runtime-separation, .mount-heading .scope {color: #708172; background: #f5f8f6; border-color: #e1e9e4; border-radius: 5px; padding: 5px 9px;}
+  .runtime-tabs {border-color: #e9edf2; padding-bottom: 12px; gap: 8px;}
+  .runtime-tabs a {font-size: 13px; border-radius: 6px; color: #6b7888; padding: 8px 13px;}
+  .runtime-tabs a[aria-current=page] {background: #f2f7f4; border-color: #dce8e0; color: #315b42;}
+  .runtime-tabs small {color: #8a96a3;}
+  .python-environments-page .page-heading h2, .node-heading h2 {font-size: 18px; color: #344454;}
+  .python-environments-page .page-heading p, .node-heading p {color: #7f8d9c;}
+  .python-environments-page .manager, .node-manager, .project-section {border-color: #e5e9ef; border-radius: 8px;}
+  .python-environments-page .environment-list, .node-manager aside {background: #fafbfc; border-color: #e9edf2;}
+  .python-environments-page .environment-list button, .node-manager aside button {color: #536677; border-radius: 6px;}
+  .python-environments-page .environment-list button.selected, .node-manager aside button.selected {background: #fff; border-color: #dbe5df;}
+  .python-environments-page .card-meta, .python-environments-page .card-description, .node-manager aside code {color: #84919f;}
+  .python-environments-page .detail-heading h2, .runtime-detail-heading h3 {color: #344454; font-size: 18px;}
+  .python-environments-page .detail-heading p {color: #7c8998;}
+  .python-environments-page .install-box {background: #fafcfd; border-color: #e5eaf0; border-radius: 6px;}
+  .python-environments-page .install-box h3, .inventory h3 {color: #455767; font-size: 13px;}
+  .runtime-facts dt {color: #84919f;}
+  .runtime-facts dd {color: #43596c;}
+  .runtime-facts .path dd, .reported {color: #84919f;}
+  .project-chooser {border-color: #edf0f3;}
+  .project-chooser input, .project-chooser select, .environment-form input, .environment-form select, .mount-form input:not([type=checkbox]), .python-environments-page textarea, .python-environments-page input[type=search] {
+    border-color: #e1e6ec; background: #fff; color: #455767; border-radius: 6px; font-family: inherit;
+  }
+  .mount-table-wrap {border-color: #e5e9ef; border-radius: 7px;}
+  .mount-table th {background: #fcfdfe; color: #748191; font-size: 12px; font-weight: 500; border-color: #e9edf2;}
+  .mount-table td {border-color: #edf0f3; font-size: 13px; color: #455767;}
+  .mount-table small, .local-hint, .scope-hint {color: #8995a3;}
+
+  // Guide and help surfaces use the same hierarchy, not a second theme.
+  .usage-guide {max-width: 1280px;}
+  .guide-document {border-color: #e5e9ef; border-radius: 8px;}
+  .guide-section+.guide-section, .guide-module-group, .guide-module-row {border-color: #edf0f3;}
+  .guide-section-heading h2 {color: #354454; font-size: 18px;}
+  .guide-section-heading p, .guide-step-content p, .guide-module-row dd {color: #7b8998;}
+  .guide-step-content h3, .guide-module-group h3 {color: #46596a;}
+  .guide-step-number {border-color: #dce6df; color: #597a65; background: #f4f8f5;}
+  .guide-repeat, .guide-concept-summary {background: #f8fafb; color: #758696; border-color: #e5eaf0;}
+  .guide-outline {color: #7b8998;}
+  .guide-outline button {color: #748191;}
+  .guide-outline button:hover {color: #2f6b50; background: #f4f8f5;}
+}
+@media (max-width: 600px) {
+  :root.crawlablite-refined {
+    // The resource list remains reachable via Back; don't squeeze forms behind a second sidebar.
+    .detail-layout>.sidebar {display: none;}
+    .detail-layout>.content {flex: 1 1 100%; width: 100%; max-width: 100% !important;}
+    .detail-layout .nav-tabs>.toggle {display: none;}
+    .detail-layout .nav-tabs .el-menu {display: flex; flex: 1; width: 0; overflow-x: auto;}
+    .detail-layout .nav-tabs .el-menu-item {flex-shrink: 0;}
+    .detail-layout .form>.form-item {flex-basis: 100% !important; width: 100% !important; margin-right: 0 !important; padding: 0;}
+    .detail-layout .form-item .el-form-item {display: block;}
+    .detail-layout .form-item .el-form-item__label {float: none; width: 100% !important; height: auto; text-align: left; line-height: 1.6; padding: 0; margin-bottom: 8px;}
+    .detail-layout .form-item .el-form-item__content {margin-left: 0 !important; width: 100% !important;}
+    .detail-layout .form-item-content {width: 100%;}
+    .detail-layout .content-container .spider-detail-tab-overview {margin: 16px;}
+    .detail-layout>.content>.nav-actions {gap: 6px;}
+  }
+}
+
+@media (max-width: 1100px) {
+  :root.crawlablite-refined {
+    .container-body>.route-motion-shell>.list-layout, .spider-list-page:not(.embedded), .home-dashboard, .usage-guide, .runtime-environments, .mount-page {padding: 24px 20px;}
+  }
+}
+@media (max-width: 750px) {
+  :root.crawlablite-refined {
+    .refined-list-heading {margin-bottom: 20px;}
+    :is(.refined-list-heading, .modern-list-heading, .home-heading, .guide-heading, .mount-heading, .runtime-heading) h1 {font-size: 23px;}
+    :is(.refined-list-heading, .modern-list-heading, .home-heading, .guide-heading, .mount-heading, .runtime-heading) p {font-size: 12px;}
+    .container-body>.route-motion-shell>.list-layout, .spider-list-page:not(.embedded), .home-dashboard, .usage-guide, .runtime-environments, .mount-page {padding: 20px 16px;}
+    .list-layout:not(.task-list) .table-footer {padding-top: 14px;}
+    .list-layout:not(.task-list) .nav-actions {flex-wrap: wrap; row-gap: 10px;}
+    .detail-layout:not(.collapsed)>.sidebar {flex-basis: 160px;}
+    .detail-layout:not(.collapsed)>.content {max-width: calc(100% - 160px);}
+    .detail-layout>.content>.nav-actions {padding: 10px 14px;}
+    .detail-layout .nav-tabs .el-menu-item {padding: 0 12px; white-space: nowrap;}
+    .el-dialog:not(.is-fullscreen) {max-width: calc(100vw - 24px);}
+    .el-dialog__header {padding: 20px 18px 16px;}
+    .el-dialog__body {padding: 18px;}
+    .el-dialog__footer {padding: 14px 18px;}
+  }
+}

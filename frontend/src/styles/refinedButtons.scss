@@ -1,0 +1,110 @@
+// The accepted refined theme uses neutral actions, not the legacy green palette.
+// Button-local tokens also cover native controls and teleported dialogs. Keep
+// semantic badges, progress/log colors, editor content and the backdrop intact.
+:root.crawlablite-refined {
+  --cl-primary-color: #18181b;
+  --cl-primary-plain-color: #f4f4f5;
+  --el-color-primary: #18181b;
+  --el-color-primary-light: #a1a1aa;
+  --el-color-primary-light-3: #52525b;
+  --el-color-primary-light-5: #a1a1aa;
+  --el-color-primary-light-7: #d4d4d8;
+  --el-color-primary-light-8: #e4e4e7;
+  --el-color-primary-light-9: #f4f4f5;
+  --el-color-primary-dark-2: #09090b;
+  --cl-menu-active-text: #18181b;
+  --cl-menu-hover: #f4f4f5;
+
+  // !important is intentionally limited to button paint: older scoped feature
+  // styles hardcode their colors. Geometry, display/v-auth and actions are not
+  // overridden. :where keeps all token rules equal so state order is explicit.
+  :where(button:not(.refined-sidebar-backdrop)) {
+    --cl-action-bg: transparent;
+    --cl-action-ink: #27272a;
+    --cl-action-border: #e4e4e7;
+    background: var(--cl-action-bg) !important;
+    color: var(--cl-action-ink) !important;
+    border-color: var(--cl-action-border) !important;
+    box-shadow: none !important;
+    outline-color: #71717a;
+  }
+  :where(button.el-button) {--cl-action-bg: #fff;}
+  :where(button:not(.refined-sidebar-backdrop):hover) {
+    --cl-action-bg: #f4f4f5;
+    --cl-action-ink: #09090b;
+    --cl-action-border: #d4d4d8;
+  }
+  :where(button:not(.refined-sidebar-backdrop):active) {
+    --cl-action-bg: #e4e4e7;
+    --cl-action-border: #a1a1aa;
+  }
+  :where(button.el-button--primary, button.el-button--success,
+         button.el-button--info, button.el-button--warning,
+         button.el-button--danger, button.primary) {
+    --cl-action-bg: #18181b;
+    --cl-action-ink: #fff;
+    --cl-action-border: #18181b;
+  }
+  :where(button.el-button--primary:hover, button.el-button--success:hover,
+         button.el-button--info:hover, button.el-button--warning:hover,
+         button.el-button--danger:hover, button.primary:hover) {
+    --cl-action-bg: #27272a;
+    --cl-action-border: #27272a;
+  }
+  :where(button.el-button--primary:active, button.el-button--success:active,
+         button.el-button--info:active, button.el-button--warning:active,
+         button.el-button--danger:active, button.primary:active) {
+    --cl-action-bg: #09090b;
+    --cl-action-border: #09090b;
+  }
+
+  // Secondary, table and text actions stay quiet rather than a wall of black.
+  :where(button.is-plain, td.actions button.el-button,
+         .table-actions button.el-button, button.el-button--text) {
+    --cl-action-bg: #fff;
+    --cl-action-ink: #27272a;
+    --cl-action-border: #e4e4e7;
+  }
+  :where(button.is-plain:hover, td.actions button.el-button:hover,
+         .table-actions button.el-button:hover, button.el-button--text:hover) {
+    --cl-action-bg: #f4f4f5;
+    --cl-action-ink: #09090b;
+    --cl-action-border: #a1a1aa;
+  }
+  :where(button.el-button--text) {--cl-action-bg: transparent; --cl-action-border: transparent;}
+  :where(button.selected, button.active, button[aria-pressed='true']) {
+    --cl-action-bg: #f4f4f5;
+    --cl-action-ink: #18181b;
+    --cl-action-border: #d4d4d8;
+  }
+  :where(button:disabled, button.is-disabled, button[aria-disabled='true']) {
+    --cl-action-bg: #f4f4f5;
+    --cl-action-ink: #a1a1aa;
+    --cl-action-border: #e4e4e7;
+  }
+  :where(button:focus-visible) {outline: 2px solid #71717a !important; outline-offset: 3px;}
+  :where(button .el-icon, button .fa, button .ui-icon) {color: inherit;}
+  :where(.task-status-filters button:not(.active), button.eta-trigger,
+         button.task-identity-name, button.task-results-link) {
+    --cl-action-bg: transparent;
+    --cl-action-border: transparent;
+  }
+  // The log action is a router-link styled as a button, not a native button.
+  .task-row-actions a.task-action-button {
+    background: #fff !important; color: #27272a !important; border-color: #e4e4e7 !important;
+  }
+  .task-row-actions a.task-action-button:hover {
+    background: #f4f4f5 !important; color: #09090b !important; border-color: #a1a1aa !important;
+  }
+  .task-row-actions a.task-action-button:focus-visible {outline: 2px solid #71717a; outline-offset: 3px;}
+
+  // Clickable selection chrome should not retain a green accent either.
+  .sidebar.refined-sidebar .el-menu-item.is-active {background: #f4f4f5 !important; color: #18181b;}
+  .refined-account-icon {background: #f4f4f5; color: #52525b;}
+  .tabs-view .tab.active {background: #fafafa; border-color: #e4e4e7; color: #27272a;}
+  .task-status-filters button.active span {background: #e4e4e7; color: #52525b;}
+  .task-extra-filters[open] summary {background: #fafafa; border-color: #a1a1aa; color: #27272a;}
+  .parameter-mode {background: #f4f4f5;}
+  .el-input__inner:focus {border-color: #a1a1aa; box-shadow: 0 0 0 2px #f4f4f5;}
+  .el-pagination .el-pager li.active {background: #f4f4f5; color: #18181b;}
+}
